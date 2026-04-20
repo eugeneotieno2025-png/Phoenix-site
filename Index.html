@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof Creation × Phoenix Inc. | AI Booking Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --off-white: #f2f0eb;
+      --green: #00d97e;
+      --green-dark: #007a5c;
+      --green-glow: rgba(0, 217, 126, 0.18);
+      --slate: #1c1f26;
+      --muted: #6b7280;
+      --border: rgba(255,255,255,0.07);
+      --primary-glow: conic-gradient(from 180deg at 50% 50%, #00d97e 0deg, #007a5c 360deg);
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 80% 20%, rgba(0, 217, 126, 0.05), transparent 40%),
+                  radial-gradient(circle at 10% 80%, rgba(0, 122, 92, 0.05), transparent 40%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 2rem;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--green); }
+    nav a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--off-white); }
+    .nav-cta {
+      background: var(--green);
+      color: var(--black) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.82rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #00f28e !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,217,126,0.12) 0%, transparent 70%);
+      top: 10%; right: -100px;
+      pointer-events: none;
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,217,126,0.1);
+      border: 1px solid rgba(0,217,126,0.25);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.8rem;
+      animation: fade-up 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.03;
+      max-width: 680px;
+      margin-bottom: 1.6rem;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      animation: fade-up 0.7s 0.1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fade-up 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fade-up 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #00f28e; transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--off-white); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fade-up 0.7s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--off-white);
+    }
+    .stat-num span { color: var(--green); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 3.5rem;
+      line-height: 1.15;
+      max-width: 520px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .feature-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 2.2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--green);
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: var(--green-glow);
+      border: 1px solid rgba(0,217,126,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .feature-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .feature-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── DEMO ── */
+    #demo {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--black) 0%, #0d1117 100%);
+    }
+    .demo-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .demo-text .section-label { margin-bottom: 0.8rem; }
+    .demo-text .section-title { margin-bottom: 1rem; }
+    .demo-text p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .flow-steps { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .flow-num {
+      width: 28px; height: 28px;
+      background: var(--green-glow);
+      border: 1px solid rgba(0,217,126,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .flow-step-text strong {
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .flow-step-text span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── PHONE MOCKUP ── */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .phone-glow-ring {
+      position: absolute;
+      width: 320px; height: 600px;
+      background: radial-gradient(ellipse, rgba(0,217,126,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .phone {
+      width: 300px;
+      background: #111;
+      border-radius: 38px;
+      border: 2px solid #2a2a2a;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+      position: relative;
+    }
+    .phone-notch {
+      width: 90px; height: 24px;
+      background: #111;
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto;
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    /* WhatsApp UI */
+    .wa-header {
+      background: #075e54;
+      padding: 2.4rem 1rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .wa-avatar {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #00d97e, #00a862);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .wa-name { font-size: 0.88rem; font-weight: 600; color: #fff; }
+    .wa-status { font-size: 0.68rem; color: rgba(255,255,255,0.6); }
+    .wa-actions { margin-left: auto; display: flex; gap: 1rem; color: rgba(255,255,255,0.7); font-size: 1rem; }
+
+    .wa-body {
+      background: #e5ddd5;
+      height: 400px;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      scroll-behavior: smooth;
+    }
+    .wa-body::-webkit-scrollbar { width: 4px; }
+    .wa-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+
+    .msg {
+      max-width: 80%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      position: relative;
+      animation: msg-pop 0.25s ease both;
+    }
+    @keyframes msg-pop {
+      from { opacity: 0; transform: scale(0.92) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .msg-bot {
+      background: #fff;
+      color: #111;
+      border-radius: 0 8px 8px 8px;
+      align-self: flex-start;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .msg-user {
+      background: #dcf8c6;
+      color: #111;
+      border-radius: 8px 0 8px 8px;
+      align-self: flex-end;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .msg-time {
+      display: block;
+      font-size: 0.62rem;
+      color: #999;
+      text-align: right;
+      margin-top: 2px;
+    }
+    .msg-bot .msg-time { text-align: left; }
+
+    .typing-indicator {
+      background: #fff;
+      border-radius: 0 8px 8px 8px;
+      padding: 0.6rem 0.8rem;
+      align-self: flex-start;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .typing-dot {
+      width: 7px; height: 7px;
+      background: #aaa;
+      border-radius: 50%;
+      animation: typing-bounce 1.2s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing-bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+      padding-top: 0.3rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .quick-reply-btn {
+      background: rgba(0,132,96,0.1);
+      color: #007a5c;
+      border: 1px solid rgba(0,132,96,0.25);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .quick-reply-btn:hover { background: rgba(0,132,96,0.18); }
+
+    .wa-input-row {
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 0.6rem;
+      gap: 0.5rem;
+    }
+    .wa-input {
+      flex: 1;
+      background: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.78rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      color: #111;
+    }
+    .wa-send {
+      width: 34px; height: 34px;
+      background: #075e54;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: white;
+      font-size: 0.8rem;
+    }
+    .wa-send:hover { background: #128c7e; }
+
+    .demo-reset {
+      display: block;
+      margin: 1rem auto 0;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .demo-reset:hover { border-color: rgba(255,255,255,0.2); color: var(--off-white); }
+
+    /* ── SOCIAL PROOF ── */
+    .proof-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      background: var(--slate);
+    }
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .proof-item svg { color: var(--green); }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 8rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,217,126,0.1) 0%, transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      position: relative;
+    }
+    .cta-section p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .cta-section .btn-primary { position: relative; font-size: 1rem; padding: 1rem 2.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer span { font-size: 0.78rem; color: var(--muted); }
+    footer a { color: var(--green); text-decoration: none; font-size: 0.78rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      .demo-inner { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; flex-wrap: wrap; }
+      .proof-bar { gap: 1.5rem; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Proof<span>.</span>Creation</div>
+    <div class="nav-links" style="display:flex;gap:2rem;">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+    </div>
+    <a href="#cta" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div style="max-width:1100px;width:100%;">
+      <div class="hero-tag">Exclusive Partner Concept</div>
+      <h1>Scale Phoenix Inc.<br><em>Without the Noise.</em></h1>
+      <p class="hero-sub">Transform your WhatsApp into a fully autonomous booking department. No apps, no hold music, just instant confirmations.</p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Try Live Demo
+        </a>
+        <a href="#features" class="btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">24<span>/7</span></div>
+          <div class="stat-label">Always on</div>
+        </div>
+        <div>
+          <div class="stat-num">&lt;2<span>s</span></div>
+          <div class="stat-label">Avg. response time</div>
+        </div>
+        <div>
+          <div class="stat-num">0<span> staff</span></div>
+          <div class="stat-label">Needed to run it</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF BAR -->
+  <div class="proof-bar">
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      Bus bookings automated
+    </div>
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      Hotel reservations automated
+    </div>
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      Instant ticket + slip delivery
+    </div>
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      M-Pesa payment integration ready
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label">What's included</p>
+    <h2 class="section-title">Everything Phoenix needs to scale.</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚌</div>
+        <h3>Bus Seat Booking</h3>
+        <p>Customers search routes, pick seats, and get e-tickets — all within WhatsApp, no app required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏨</div>
+        <h3>Hotel Reservations</h3>
+        <p>Real-time room availability, pricing, and instant confirmation slips sent directly to the customer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>M-Pesa Integration</h3>
+        <p>STK push prompts sent mid-conversation. Payments confirmed automatically before the ticket is issued.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Bookings Dashboard</h3>
+        <p>Every reservation logged in a clean admin panel. Filter by route, date, or status at a glance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="demo-inner">
+      <div class="demo-text">
+        <p class="section-label">Interactive Demo</p>
+        <h2 class="section-title">See it work in real time.</h2>
+        <p>This is how a customer would interact with Phoenix's AI agent. Type any message or tap the quick replies to explore the booking flow.</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <div class="flow-step-text">
+              <strong>Customer sends a message</strong>
+              <span>Any natural language — "I want to go to Nakuru tomorrow"</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <div class="flow-step-text">
+              <strong>AI detects intent instantly</strong>
+              <span>Routes to bus, hotel, or general inquiry flow</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <div class="flow-step-text">
+              <strong>Booking confirmed & ticket sent</strong>
+              <span>Customer gets confirmation in seconds, no staff involved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-glow-ring"></div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="wa-header">
+            <div class="wa-avatar">🤖</div>
+            <div>
+              <div class="wa-name">Phoenix AI Agent</div>
+              <div class="wa-status" id="wa-status">Online</div>
+            </div>
+            <div class="wa-actions">
+              <span>📞</span>
+              <span>⋮</span>
+            </div>
+          </div>
+          <div class="wa-body" id="chat-body">
+            <!-- messages injected here -->
+          </div>
+          <div class="wa-input-row">
+            <input class="wa-input" id="chat-input" placeholder="Type a message..." />
+            <button class="wa-send" id="chat-send">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </div>
+        <button class="demo-reset" id="demo-reset">↺ Restart demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="cta-glow"></div>
+    <h2>Ready to automate<br><em style="color:var(--green);font-style:normal;">Phoenix Inc.?</em></h2>
+    <p>Let's build your AI booking agent. We handle everything — setup, testing, and launch.</p>
+    <a href="https://wa.me/254782989677?text=Hi%20Proof%20Creation%2C%20I%27m%20interested%20in%20the%20WhatsApp%20automation%20for%20Phoenix%20Inc." target="_blank" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat with Proof Creation
+    </a>
+  </section>
+
+  <footer>
+    <span>© 2025 Proof Creation. All rights reserved.</span>
+    <a href="https://wa.me/254782989677">+254 782 989 677</a>
+  </footer>
+
+  <script>
+    // ── CHAT ENGINE ──
+    const chatBody = document.getElementById('chat-body');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const waStatus = document.getElementById('wa-status');
+    const demoReset = document.getElementById('demo-reset');
+
+    let conversationState = 'start';
+    let selectedService = null;
+
+    function getTime() {
+      const now = new Date();
+      return now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+    }
+
+    function scrollBottom() {
+      setTimeout(() => chatBody.scrollTop = chatBody.scrollHeight, 50);
+    }
+
+    function addMsg(text, type, quickReplies = []) {
+      const msg = document.createElement('div');
+      msg.className = `msg msg-${type}`;
+      msg.innerHTML = `${text.replace(/\n/g,'<br>')}`;
+      if (quickReplies.length) {
+        const qr = document.createElement('div');
+        qr.className = 'quick-replies';
+        quickReplies.forEach(qrText => {
+          const btn = document.createElement('button');
+          btn.className = 'quick-reply-btn';
+          btn.textContent = qrText;
+          btn.onclick = () => { handleUserInput(qrText); };
+          qr.appendChild(btn);
+        });
+        msg.appendChild(qr);
+      }
+      const time = document.createElement('span');
+      time.className = 'msg-time';
+      time.textContent = getTime();
+      msg.appendChild(time);
+      chatBody.appendChild(msg);
+      scrollBottom();
+    }
+
+    function showTyping() {
+      const t = document.createElement('div');
+      t.className = 'typing-indicator';
+      t.id = 'typing';
+      t.style.display = 'flex';
+      t.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+      chatBody.appendChild(t);
+      waStatus.textContent = 'typing...';
+      scrollBottom();
+      return t;
+    }
+
+    function hideTyping() {
+      const t = document.getElementById('typing');
+      if (t) t.remove();
+      waStatus.textContent = 'Online';
+    }
+
+    function botReply(text, delay = 1200, quickReplies = []) {
+      return new Promise(resolve => {
+        const t = showTyping();
+        setTimeout(() => {
+          hideTyping();
+          addMsg(text, 'bot', quickReplies);
+          resolve();
+        }, delay);
+      });
+    }
+
+    async function handleUserInput(text) {
+      chatInput.value = '';
+      addMsg(text, 'user');
+      chatSend.disabled = true;
+      chatInput.disabled = true;
+
+      const lower = text.toLowerCase();
+
+      if (conversationState === 'start') {
+        if (lower.includes('bus') || lower.includes('nakuru') || lower.includes('kisumu') || lower.includes('mombasa') || lower.includes('nairobi')) {
+          conversationState = 'bus_route';
+          selectedService = 'bus';
+          await botReply('🔍 Searching available buses...\n\nFound *3 routes* for tomorrow. Which destination?', 1400, ['Nakuru', 'Kisumu', 'Mombasa']);
+        } else if (lower.includes('hotel') || lower.includes('room') || lower.includes('stay') || lower.includes('lodge')) {
+          conversationState = 'hotel_city';
+          selectedService = 'hotel';
+          await botReply('🏨 Sure! Which city are you looking for a hotel in?', 1200, ['Nairobi', 'Nakuru', 'Mombasa', 'Kisumu']);
+        } else if (lower.includes('hi') || lower.includes('hello') || lower.includes('hii') || lower.includes('habari') || lower.includes('hey')) {
+          await botReply('👋 Karibu! I\'m the Phoenix AI Agent.\n\nHow can I help you today?', 1000, ['Book a bus', 'Book a hotel', 'Check my booking']);
+        } else if (lower.includes('check') || lower.includes('booking') || lower.includes('confirm')) {
+          conversationState = 'check_booking';
+          await botReply('Sure! Please share your booking reference number (e.g. *PHX-2847*)', 1100);
+        } else {
+          await botReply('Hello! 👋 Welcome to Phoenix Bookings.\n\nI can help you with:', 1000, ['Book a bus', 'Book a hotel', 'Check my booking']);
+        }
+
+      } else if (conversationState === 'bus_route') {
+        const destinations = ['nakuru','kisumu','mombasa','nairobi'];
+        const found = destinations.find(d => lower.includes(d));
+        const dest = found ? (found.charAt(0).toUpperCase() + found.slice(1)) : text;
+        conversationState = 'bus_time';
+        await botReply(`Great! *Nairobi → ${dest}* — 3 departures tomorrow:\n\n🕗 08:00 AM — Ksh 800\n🕙 10:00 AM — Ksh 750\n🕑 02:00 PM — Ksh 700`, 1600, ['08:00 AM', '10:00 AM', '02:00 PM']);
+
+      } else if (conversationState === 'bus_time') {
+        conversationState = 'bus_seats';
+        const time = text.replace('AM','').replace('PM','').trim();
+        await botReply(`✅ *${text}* bus selected.\n\nHow many seats?`, 1000, ['1 seat', '2 seats', '3 seats']);
+
+      } else if (conversationState === 'bus_seats') {
+        conversationState = 'bus_confirm';
+        const n = text.replace(' seat','').replace('s','').trim();
+        const price = parseInt(n) * 750;
+        await botReply(`📋 *Booking Summary*\n\nRoute: Nairobi → Selected destination\nDeparture: 10:00 AM\nSeats: ${n}\nTotal: *Ksh ${price.toLocaleString()}*\n\nConfirm and pay via M-Pesa?`, 1400, ['✅ Confirm & Pay', '❌ Cancel']);
+
+      } else if (conversationState === 'bus_confirm') {
+        if (lower.includes('confirm') || lower.includes('pay') || text.includes('✅')) {
+          conversationState = 'done';
+          await botReply('💳 M-Pesa STK push sent to your number...\n\nEnter your PIN to complete payment.', 1200);
+          await botReply('✅ *Payment received!*\n\n🎫 *Your e-ticket has been sent.*\n\nRef: *PHX-' + Math.floor(1000+Math.random()*9000) + '*\n\nSafe travels! 🚌', 2000, ['Book another', 'Check my booking']);
+        } else {
+          conversationState = 'start';
+          await botReply('No problem! Booking cancelled. Anything else I can help with?', 900, ['Book a bus', 'Book a hotel']);
+        }
+
+      } else if (conversationState === 'hotel_city') {
+        const city = text.replace('Book a hotel','').trim() || 'Nairobi';
+        conversationState = 'hotel_pick';
+        await botReply(`🏨 Available hotels in *${city}*:\n\n1. Grand Palace Hotel — Ksh 4,500/night ⭐⭐⭐⭐\n2. City Lodge ${city} — Ksh 2,800/night ⭐⭐⭐\n3. Phoenix Suites — Ksh 6,200/night ⭐⭐⭐⭐⭐`, 1600, ['Grand Palace', 'City Lodge', 'Phoenix Suites']);
+
+      } else if (conversationState === 'hotel_pick') {
+        conversationState = 'hotel_nights';
+        await botReply(`You selected *${text}*. How many nights?`, 900, ['1 night', '2 nights', '3 nights']);
+
+      } else if (conversationState === 'hotel_nights') {
+        conversationState = 'hotel_confirm';
+        const nights = parseInt(text) || 1;
+        const price = nights * 4500;
+        await botReply(`📋 *Hotel Booking Summary*\n\nHotel: Selected hotel\nCheck-in: Tomorrow\nNights: ${nights}\nTotal: *Ksh ${price.toLocaleString()}*\n\nConfirm and pay via M-Pesa?`, 1400, ['✅ Confirm & Pay', '❌ Cancel']);
+
+      } else if (conversationState === 'hotel_confirm') {
+        if (lower.includes('confirm') || lower.includes('pay') || text.includes('✅')) {
+          conversationState = 'done';
+          await botReply('💳 M-Pesa STK push sent to your number...', 1100);
+          await botReply('✅ *Payment received!*\n\n📄 Reservation confirmation slip sent.\n\nRef: *PHX-H-' + Math.floor(1000+Math.random()*9000) + '*\n\nEnjoy your stay! 🏨', 2000, ['Book another', 'Main menu']);
+        } else {
+          conversationState = 'start';
+          await botReply('Booking cancelled. Anything else?', 800, ['Book a bus', 'Book a hotel']);
+        }
+
+      } else if (conversationState === 'check_booking') {
+        conversationState = 'start';
+        await botReply(`✅ Booking *${text.toUpperCase()}* found!\n\nStatus: *Confirmed*\nRoute: Nairobi → Nakuru\nDep: Tomorrow 10:00 AM\nSeat: 14A\n\nAnything else?`, 1400, ['Book another', 'Main menu']);
+
+      } else if (conversationState === 'done') {
+        conversationState = 'start';
+        await botReply('How can I help you today?', 800, ['Book a bus', 'Book a hotel', 'Check my booking']);
+      } else {
+        await botReply('How can I help you today?', 800, ['Book a bus', 'Book a hotel', 'Check my booking']);
+      }
+
+      chatSend.disabled = false;
+      chatInput.disabled = false;
+      chatInput.focus();
+    }
+
+    function initChat() {
+      chatBody.innerHTML = '';
+      conversationState = 'start';
+      selectedService = null;
+      waStatus.textContent = 'Online';
+      setTimeout(() => {
+        addMsg('👋 Hello! Welcome to *Phoenix Bookings.*\n\nI can help you book buses & hotels instantly. What do you need?', 'bot', ['Book a bus', 'Book a hotel', 'Check my booking']);
+      }, 600);
+    }
+
+    chatSend.addEventListener('click', () => {
+      const val = chatInput.value.trim();
+      if (val) handleUserInput(val);
+    });
+    chatInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const val = chatInput.value.trim();
+        if (val) handleUserInput(val);
+      }
+    });
+    demoReset.addEventListener('click', initChat);
+
+    initChat();
+  </script>
+</body>
+</html>
